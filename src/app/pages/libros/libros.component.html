@@ -1,0 +1,25 @@
+<div class="container mt-4">
+  <h2>Libros</h2>
+
+  <input [(ngModel)]="titulo" class="form-control mb-2" placeholder="Título">
+
+  <select [(ngModel)]="autorId" class="form-control mb-2">
+    <option [value]="0">Seleccione autor</option>
+    <option *ngFor="let a of autores" [value]="a.id">
+      {{a.nombre}}
+    </option>
+  </select>
+
+  <button class="btn btn-success" (click)="guardar()">Guardar</button>
+
+  <ul class="list-group mt-3">
+    <li *ngFor="let l of libros" class="list-group-item">
+      <strong>{{l.titulo}}</strong> - {{l.autorNombre}}
+
+      <button class="btn btn-danger btn-sm float-end"
+              (click)="eliminar(l.id)">
+        X
+      </button>
+    </li>
+  </ul>
+</div>
